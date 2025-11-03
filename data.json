@@ -1,0 +1,239 @@
+{
+  "name": "Tebib Imed",
+  "title": "Full-Stack Developer",
+  "description": "Passionate web developer creating innovative digital solutions",
+  "about": "I'm a professional full-stack developer with over 5 years of experience in creating modern web applications and digital solutions. I specialize in JavaScript, React, Node.js, and Python. I love turning complex problems into simple, beautiful designs and building user-friendly interfaces that deliver exceptional user experiences.",
+  "photo": "static/assets/uploads/profile_20251103_194517_1447-05-01_19.32.06_570c5a35.png",
+  "skills": [
+    {
+      "name": "HTML/CSS",
+      "level": 88
+    },
+    {
+      "name": "JavaScript",
+      "level": 90
+    },
+    {
+      "name": "React/Vue.js",
+      "level": 85
+    },
+    {
+      "name": "Python/Django",
+      "level": 80
+    },
+    {
+      "name": "Node.js",
+      "level": 75
+    },
+    {
+      "name": "UI/UX Design",
+      "level": 85
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "E-Commerce Platform",
+      "description": "A modern e-commerce platform built with React and Node.js, featuring user authentication, payment integration, inventory management, and an admin dashboard. Complete shopping experience with cart functionality, order tracking, and responsive design.",
+      "image": "static/assets/uploads/ecommerce-project.jpg",
+      "demo_url": "https://demo-ecommerce.example.com",
+      "github_url": "https://github.com/alexjohnson/ecommerce-platform",
+      "technologies": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Stripe",
+        "JWT"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Task Management App",
+      "description": "A collaborative task management application with real-time updates, drag-and-drop functionality, team collaboration tools, and project tracking. Features include kanban boards, time tracking, and team chat integration.",
+      "image": "static/assets/uploads/taskmanager-project.jpg",
+      "demo_url": "https://demo-tasks.example.com",
+      "github_url": "https://github.com/alexjohnson/task-manager",
+      "technologies": [
+        "Vue.js",
+        "Express",
+        "Socket.io",
+        "PostgreSQL",
+        "Redis"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Weather Dashboard",
+      "description": "A responsive weather dashboard that displays current weather conditions, forecasts, and interactive maps using weather APIs. Features location-based weather, weather alerts, and beautiful data visualizations with charts and graphs.",
+      "image": "static/assets/uploads/weather-project.jpg",
+      "demo_url": "https://demo-weather.example.com",
+      "github_url": "https://github.com/alexjohnson/weather-dashboard",
+      "technologies": [
+        "JavaScript",
+        "Chart.js",
+        "OpenWeather API",
+        "Leaflet",
+        "Bootstrap"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Social Media Analytics",
+      "description": "A comprehensive social media analytics platform that tracks engagement metrics, follower growth, and content performance across multiple platforms. Includes automated reporting and insights dashboard.",
+      "image": "static/assets/uploads/analytics-project.jpg",
+      "demo_url": "https://demo-analytics.example.com",
+      "github_url": "https://github.com/alexjohnson/social-analytics",
+      "technologies": [
+        "React",
+        "Python",
+        "Django",
+        "D3.js",
+        "MySQL"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Learning Management System",
+      "description": "A modern LMS platform for online education with course creation tools, student progress tracking, interactive quizzes, video streaming, and certification management. Supports multiple user roles and real-time collaboration.",
+      "image": "static/assets/uploads/lms-project.jpg",
+      "demo_url": "https://demo-lms.example.com",
+      "github_url": "https://github.com/alexjohnson/learning-platform",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "NextAuth",
+        "AWS S3"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Restaurant POS System",
+      "description": "A complete point-of-sale system for restaurants with order management, inventory tracking, staff scheduling, and sales reporting. Features table management, kitchen display, and payment processing.",
+      "image": "static/assets/uploads/pos-project.jpg",
+      "demo_url": "https://demo-pos.example.com",
+      "github_url": "https://github.com/alexjohnson/restaurant-pos",
+      "technologies": [
+        "Angular",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "PayPal API"
+      ]
+    }
+  ],
+  "contact": {
+    "email": "alex.johnson@example.com",
+    "phone": "+1 (555) 123-4567",
+    "location": "San Francisco, CA"
+  },
+  "social": {
+    "linkedin": "https://linkedin.com/in/alexjohnson-dev",
+    "github": "https://github.com/alexjohnson",
+    "twitter": "https://twitter.com/alexjohnson_dev",
+    "instagram": "",
+    "facebook": "",
+    "youtube": "",
+    "behance": "https://behance.net/alexjohnson",
+    "dribbble": "https://dribbble.com/alexjohnson"
+  },
+  "messages": [
+    {
+      "id": 1,
+      "name": "Tebib Imed",
+      "email": "codexxrs@outlook.sa",
+      "message": "hi how are you",
+      "date": "2025-11-03 19:41:09",
+      "read": true
+    }
+  ],
+  "visitors": {
+    "total": 24,
+    "today": [
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:33:07",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:37:25",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:39:26",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:40:06",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:41:09",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:43:49",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:44:27",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:44:53",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:45:22",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:46:43",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:47:24",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:48:13",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 19:59:26",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 20:00:48",
+        "date": "2025-11-03"
+      },
+      {
+        "ip": "10.50.104.72",
+        "timestamp": "2025-11-03 20:01:55",
+        "date": "2025-11-03"
+      }
+    ],
+    "unique_ips": [
+      "105.235.128.5, 10.83.10.132",
+      "105.235.128.5, 10.83.0.71",
+      "105.235.129.96, 10.83.10.132",
+      "105.235.128.5, 10.83.9.84",
+      "105.235.128.5, 10.83.5.78",
+      "10.50.104.72",
+      "105.235.128.5, 10.83.1.79"
+    ]
+  }
+}

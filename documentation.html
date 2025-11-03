@@ -1,0 +1,1520 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Dashboard - Documentation</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #4834d4;
+            --accent-color: #ff6b6b;
+            --text-primary: #2c2c54;
+            --text-secondary: #6c757d;
+            --text-muted: #6c757d;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --border-color: #e9ecef;
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc8;
+            --text-muted: #9ca3af;
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --border-color: #343a40;
+            --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        /* Ensure all text elements use proper theme colors */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-primary) !important;
+        }
+
+        p, li, span, div {
+            color: var(--text-primary);
+        }
+
+        .text-muted, .text-secondary {
+            color: var(--text-secondary) !important;
+        }
+
+        /* Dark theme specific overrides */
+        [data-theme="dark"] {
+            color: var(--text-primary);
+        }
+
+        [data-theme="dark"] h1,
+        [data-theme="dark"] h2,
+        [data-theme="dark"] h3,
+        [data-theme="dark"] h4,
+        [data-theme="dark"] h5,
+        [data-theme="dark"] h6 {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] p,
+        [data-theme="dark"] li,
+        [data-theme="dark"] span,
+        [data-theme="dark"] div,
+        [data-theme="dark"] .accordion-body,
+        [data-theme="dark"] .feature-card p,
+        [data-theme="dark"] .installation-step p {
+            color: #e2e8f0 !important;
+        }
+
+        [data-theme="dark"] .text-muted,
+        [data-theme="dark"] .text-secondary {
+            color: var(--text-muted) !important;
+        }
+
+        [data-theme="dark"] .lead {
+            color: #cbd5e1 !important;
+        }
+
+        [data-theme="dark"] .alert {
+            background-color: var(--bg-secondary) !important;
+            border-color: var(--border-color) !important;
+            color: #e2e8f0 !important;
+        }
+
+        [data-theme="dark"] .alert h6,
+        [data-theme="dark"] .alert strong {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .table {
+            color: #e2e8f0 !important;
+        }
+
+        [data-theme="dark"] .table th {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .accordion-button {
+            color: #ffffff !important;
+            background-color: var(--bg-secondary) !important;
+        }
+
+        [data-theme="dark"] .accordion-button:not(.collapsed) {
+            color: #ffffff !important;
+            background-color: var(--primary-color) !important;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem 0;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: var(--primary-color);
+            color: white !important;
+        }
+
+        [data-theme="dark"] .nav-link {
+            color: var(--text-secondary) !important;
+        }
+
+        [data-theme="dark"] .nav-link:hover,
+        [data-theme="dark"] .nav-link.active {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .nav-link i {
+            width: 20px;
+            margin-right: 1rem;
+        }
+
+        .section {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .code-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .feature-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 1rem 3rem rgba(108, 99, 255, 0.15);
+        }
+
+        [data-theme="dark"] .feature-card {
+            background-color: var(--bg-secondary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        [data-theme="dark"] .feature-card h5,
+        [data-theme="dark"] .feature-card h6 {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .feature-card p,
+        [data-theme="dark"] .feature-card li {
+            color: #e2e8f0 !important;
+        }
+
+        [data-theme="dark"] .code-block {
+            background-color: var(--bg-secondary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        [data-theme="dark"] .code-block code {
+            color: #e2e8f0 !important;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: white !important;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+            color: white !important;
+        }
+
+        .btn-outline-primary {
+            border-color: var(--primary-color);
+            color: var(--primary-color) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .btn-outline-light {
+            border-color: var(--border-color);
+            color: var(--text-primary) !important;
+        }
+
+        .btn-outline-light:hover {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .btn-outline-secondary {
+            border-color: var(--text-secondary);
+            color: var(--text-secondary) !important;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--text-secondary) !important;
+            border-color: var(--text-secondary) !important;
+            color: white !important;
+        }
+
+        [data-theme="dark"] .btn-outline-light {
+            border-color: #ffffff;
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .btn-outline-light:hover {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1050;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="white" fill-opacity="0.1" points="0,0 1000,300 1000,1000 0,700"/></svg>');
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .toc {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc ul li {
+            margin: 0.5rem 0;
+        }
+
+        .toc ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .toc ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .toc {
+            background-color: var(--bg-secondary) !important;
+            border-color: var(--border-color) !important;
+        }
+
+        [data-theme="dark"] .toc h5 {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .toc ul li a {
+            color: var(--text-secondary) !important;
+        }
+
+        [data-theme="dark"] .toc ul li a:hover {
+            color: var(--primary-color) !important;
+        }
+
+        [data-theme="dark"] .table-bordered {
+            border-color: var(--border-color) !important;
+        }
+
+        [data-theme="dark"] .table-bordered th,
+        [data-theme="dark"] .table-bordered td {
+            border-color: var(--border-color) !important;
+            color: #e2e8f0 !important;
+        }
+
+        [data-theme="dark"] .table-dark {
+            background-color: var(--bg-secondary) !important;
+        }
+
+        [data-theme="dark"] .table-dark th {
+            color: #ffffff !important;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: block;
+            }
+        }
+
+        .screenshot {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .installation-step {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Sidebar Toggle (Mobile) -->
+    <button class="sidebar-toggle d-md-none" id="sidebarToggle" title="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="px-3 mb-4">
+            <h5 class="text-center">
+                <i class="fas fa-book me-2"></i>Documentation
+            </h5>
+        </div>
+        
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link active" href="#introduction">
+                    <i class="fas fa-home"></i>Introduction
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#installation">
+                    <i class="fas fa-download"></i>Installation
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#features">
+                    <i class="fas fa-star"></i>Features
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#sections">
+                    <i class="fas fa-layer-group"></i>Sections Guide
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#dashboard">
+                    <i class="fas fa-tachometer-alt"></i>Admin Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#customization">
+                    <i class="fas fa-palette"></i>Customization
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#performance">
+                    <i class="fas fa-rocket"></i>Performance & SEO
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#troubleshooting">
+                    <i class="fas fa-tools"></i>Troubleshooting
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="display-4 fw-bold mb-3">Portfolio Admin Dashboard</h1>
+                <p class="lead mb-4">Complete documentation for your professional portfolio management system</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="#installation" class="btn btn-light btn-lg">
+                        <i class="fas fa-play me-2"></i>Get Started
+                    </a>
+                    <a href="/" target="_blank" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-external-link-alt me-2"></i>Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h5><i class="fas fa-list me-2"></i>Table of Contents</h5>
+            <ul>
+                <li><a href="#introduction">1. Introduction</a></li>
+                <li><a href="#installation">2. Installation & Setup</a></li>
+                <li><a href="#features">3. Features Overview</a></li>
+                <li><a href="#sections">4. Sections Guide</a></li>
+                <li><a href="#dashboard">5. Admin Dashboard</a></li>
+                <li><a href="#customization">6. Customization</a></li>
+                <li><a href="#performance">7. Performance & SEO</a></li>
+                <li><a href="#troubleshooting">8. Troubleshooting</a></li>
+            </ul>
+        </div>
+
+        <!-- Introduction -->
+        <section id="introduction" class="section">
+            <h2><i class="fas fa-home me-2"></i>Introduction</h2>
+            <p class="lead">A modern, responsive portfolio management system built with Flask, Bootstrap 5, and advanced features for professional developers and designers.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-rocket me-2 text-primary"></i>Modern Technology Stack</h5>
+                        <p>Built with Flask (Python), Bootstrap 5, JavaScript ES6+, and modern web standards for optimal performance and user experience.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-mobile-alt me-2 text-success"></i>Fully Responsive</h5>
+                        <p>Designed to work perfectly on all devices - desktop, tablet, and mobile with optimized touch interactions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-shield-alt me-2 text-info"></i>Secure Admin Panel</h5>
+                        <p>Protected admin dashboard with authentication, password hashing, and secure session management.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h5><i class="fas fa-chart-line me-2 text-warning"></i>Analytics & Tracking</h5>
+                        <p>Built-in visitor tracking, message management, and real-time analytics for portfolio performance monitoring.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-4">
+                <h6><i class="fas fa-lightbulb me-2"></i>What makes this special?</h6>
+                <p class="mb-0">This isn't just another portfolio template. It's a complete content management system specifically designed for developers and designers who want professional presentation with easy maintenance.</p>
+            </div>
+        </section>
+
+        <!-- Installation -->
+        <section id="installation" class="section">
+            <h2><i class="fas fa-download me-2"></i>Installation & Setup</h2>
+            
+            <h4>Prerequisites</h4>
+            <ul>
+                <li>Python 3.7 or higher</li>
+                <li>Modern web browser (Chrome, Firefox, Safari, Edge)</li>
+                <li>Basic knowledge of Python and web development</li>
+            </ul>
+
+            <h4>Step-by-Step Installation</h4>
+            
+            <div class="installation-step">
+                <h6><strong>Step 1:</strong> Download & Extract</h6>
+                <p>Download the project files and extract them to your desired directory.</p>
+                <div class="code-block">
+                    <pre><code class="language-bash">cd your-project-directory</code></pre>
+                </div>
+            </div>
+
+            <div class="installation-step">
+                <h6><strong>Step 2:</strong> Install Dependencies</h6>
+                <p>Install the required Python packages using pip:</p>
+                <div class="code-block">
+                    <pre><code class="language-bash">pip install flask werkzeug weasyprint</code></pre>
+                </div>
+                <div class="alert alert-info">
+                    <strong>Note:</strong> WeasyPrint is required for CV PDF generation. It may require additional system dependencies on some platforms.
+                </div>
+            </div>
+
+            <div class="installation-step">
+                <h6><strong>Step 3:</strong> Configure Settings</h6>
+                <p>The system works out of the box, but you can customize the secret key in <code>app.py</code>:</p>
+                <div class="code-block">
+                    <pre><code class="language-python">app.secret_key = "your-custom-secret-key-here"</code></pre>
+                </div>
+            </div>
+
+            <div class="installation-step">
+                <h6><strong>Step 4:</strong> Run the Application</h6>
+                <p>Start the Flask development server:</p>
+                <div class="code-block">
+                    <pre><code class="language-bash">python app.py</code></pre>
+                </div>
+            </div>
+
+            <div class="installation-step">
+                <h6><strong>Step 5:</strong> Access Your Portfolio</h6>
+                <p>Open your browser and navigate to:</p>
+                <ul>
+                    <li><strong>Portfolio:</strong> <code>http://localhost:5000</code></li>
+                    <li><strong>Admin Dashboard:</strong> <code>http://localhost:5000/dashboard/login</code></li>
+                </ul>
+                <div class="alert alert-warning">
+                    <strong>Default Login:</strong> Username: <code>admin</code> | Password: <code>admin123</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="section">
+            <h2><i class="fas fa-star me-2"></i>Features Overview</h2>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card h-100">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-user-edit fa-3x text-primary"></i>
+                        </div>
+                        <h5>Personal Information Management</h5>
+                        <ul>
+                            <li>Profile photo upload & management</li>
+                            <li>Name, title, and description editing</li>
+                            <li>Contact information management</li>
+                            <li>Social media links integration</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card h-100">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-project-diagram fa-3x text-success"></i>
+                        </div>
+                        <h5>Project Portfolio Management</h5>
+                        <ul>
+                            <li>Add/edit/delete projects</li>
+                            <li>Image upload for project showcase</li>
+                            <li>Technology tags management</li>
+                            <li>Demo and GitHub links</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card h-100">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-chart-bar fa-3x text-info"></i>
+                        </div>
+                        <h5>Skills & Analytics</h5>
+                        <ul>
+                            <li>Visual skills management with progress bars</li>
+                            <li>Visitor tracking and analytics</li>
+                            <li>Message management system</li>
+                            <li>Real-time dashboard statistics</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card h-100">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-file-pdf fa-3x text-warning"></i>
+                        </div>
+                        <h5>CV Generation & Download</h5>
+                        <ul>
+                            <li>Professional CV preview page</li>
+                            <li>PDF generation with WeasyPrint</li>
+                            <li>Real-time data integration</li>
+                            <li>Download functionality</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="feature-card h-100">
+                        <h5><i class="fas fa-palette me-2 text-warning"></i>Design Features</h5>
+                        <ul>
+                            <li>Dark/Light theme toggle</li>
+                            <li>Smooth animations and transitions</li>
+                            <li>Mobile-first responsive design</li>
+                            <li>Modern gradient and shadow effects</li>
+                            <li>Font Awesome icons integration</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="feature-card h-100">
+                        <h5><i class="fas fa-shield-alt me-2 text-danger"></i>Security Features</h5>
+                        <ul>
+                            <li>Secure password hashing</li>
+                            <li>Session-based authentication</li>
+                            <li>File upload validation</li>
+                            <li>XSS protection measures</li>
+                            <li>Secure file naming</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sections Guide -->
+        <section id="sections" class="section">
+            <h2><i class="fas fa-layer-group me-2"></i>Sections Guide</h2>
+            
+            <div class="accordion" id="sectionsAccordion">
+                <!-- Hero Section -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#heroSection">
+                            <i class="fas fa-home me-2"></i>Hero Section
+                        </button>
+                    </h2>
+                    <div id="heroSection" class="accordion-collapse collapse show" data-bs-parent="#sectionsAccordion">
+                        <div class="accordion-body">
+                            <p>The hero section is the first thing visitors see. It includes:</p>
+                            <ul>
+                                <li><strong>Profile Photo:</strong> Circular profile image with hover effects</li>
+                                <li><strong>Name & Title:</strong> Your name and professional title</li>
+                                <li><strong>Description:</strong> Brief introduction or tagline</li>
+                                <li><strong>Action Buttons:</strong> CTA buttons for contact and portfolio navigation</li>
+                            </ul>
+                            
+                            <h6>How to Edit:</h6>
+                            <div class="code-block">
+                                <ol>
+                                    <li>Go to Dashboard → General Information</li>
+                                    <li>Upload your profile photo</li>
+                                    <li>Fill in your name, title, and description</li>
+                                    <li>Save changes</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aboutSection">
+                            <i class="fas fa-user me-2"></i>About Section
+                        </button>
+                    </h2>
+                    <div id="aboutSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                        <div class="accordion-body">
+                            <p>The about section provides detailed information about you:</p>
+                            <ul>
+                                <li><strong>About Text:</strong> Detailed description of your background, experience, and goals</li>
+                                <li><strong>Profile Image:</strong> Secondary profile image with zoom effect</li>
+                            </ul>
+                            
+                            <h6>How to Edit:</h6>
+                            <div class="code-block">
+                                <ol>
+                                    <li>Navigate to Dashboard → About</li>
+                                    <li>Write your detailed about text using the rich text editor</li>
+                                    <li>Use HTML formatting for better presentation</li>
+                                    <li>Save your changes</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Section -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#skillsSection">
+                            <i class="fas fa-star me-2"></i>Skills Section
+                        </button>
+                    </h2>
+                    <div id="skillsSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                        <div class="accordion-body">
+                            <p>Showcase your technical skills with animated progress bars:</p>
+                            <ul>
+                                <li><strong>Skill Name:</strong> Technology or skill name</li>
+                                <li><strong>Proficiency Level:</strong> Percentage (0-100) representing your skill level</li>
+                                <li><strong>Animated Bars:</strong> Progress bars animate when section comes into view</li>
+                            </ul>
+                            
+                            <h6>How to Edit:</h6>
+                            <div class="code-block">
+                                <ol>
+                                    <li>Go to Dashboard → Skills</li>
+                                    <li>Add new skills using the "Add Skill" button</li>
+                                    <li>Set skill name and proficiency level (0-100)</li>
+                                    <li>Remove skills using the remove button</li>
+                                    <li>Save changes</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Section -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#projectsSection">
+                            <i class="fas fa-folder-open me-2"></i>Projects Section
+                        </button>
+                    </h2>
+                    <div id="projectsSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                        <div class="accordion-body">
+                            <p>Display your portfolio projects with interactive cards:</p>
+                            <ul>
+                                <li><strong>Project Image:</strong> Screenshot or preview of your project</li>
+                                <li><strong>Title & Description:</strong> Project name and detailed description</li>
+                                <li><strong>Technologies:</strong> Tags showing technologies used</li>
+                                <li><strong>Links:</strong> Demo and GitHub repository links</li>
+                            </ul>
+                            
+                            <h6>How to Add/Edit Projects:</h6>
+                            <div class="code-block">
+                                <ol>
+                                    <li>Navigate to Dashboard → Projects</li>
+                                    <li>Click "Add New Project" or edit existing ones</li>
+                                    <li>Upload project image (recommended: 600x400px)</li>
+                                    <li>Fill in title, description, and URLs</li>
+                                    <li>Add technology tags</li>
+                                    <li>Save project</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#contactSection">
+                            <i class="fas fa-envelope me-2"></i>Contact Section
+                        </button>
+                    </h2>
+                    <div id="contactSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                        <div class="accordion-body">
+                            <p>Allow visitors to contact you through a professional form:</p>
+                            <ul>
+                                <li><strong>Contact Form:</strong> Name, email, and message fields</li>
+                                <li><strong>Contact Information:</strong> Email, phone, and location display</li>
+                                <li><strong>Message Management:</strong> Admin dashboard to manage received messages</li>
+                            </ul>
+                            
+                            <h6>How to Configure:</h6>
+                            <div class="code-block">
+                                <ol>
+                                    <li>Go to Dashboard → Contact</li>
+                                    <li>Update your email, phone, and location</li>
+                                    <li>Messages from the contact form appear in Dashboard → Messages</li>
+                                    <li>Configure social media links in Dashboard → Social</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CV Section -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cvSection">
+                            <i class="fas fa-file-pdf me-2"></i>CV Generation
+                        </button>
+                    </h2>
+                    <div id="cvSection" class="accordion-collapse collapse" data-bs-parent="#sectionsAccordion">
+                        <div class="accordion-body">
+                            <p>Generate and download professional CV in PDF format:</p>
+                            <ul>
+                                <li><strong>CV Preview:</strong> Professional formatted preview page</li>
+                                <li><strong>PDF Generation:</strong> High-quality PDF output using WeasyPrint</li>
+                                <li><strong>Real-time Data:</strong> Automatically uses current portfolio data</li>
+                                <li><strong>Download Feature:</strong> One-click PDF download functionality</li>
+                            </ul>
+                            
+                            <h6>How to Use:</h6>
+                            <div class="code-block">
+                                <ol>
+                                    <li>Fill in all your portfolio information (General, About, Skills, etc.)</li>
+                                    <li>Visit <code>/cv-preview</code> to see the formatted CV</li>
+                                    <li>Click "Download PDF" to get the CV in PDF format</li>
+                                    <li>The CV automatically includes all your current data</li>
+                                </ol>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <strong>Note:</strong> The CV generation requires the WeasyPrint library for PDF creation. It automatically formats your portfolio data into a professional CV layout.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Guide -->
+        <section id="dashboard" class="section">
+            <h2><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</h2>
+            
+            <div class="alert alert-info">
+                <h6><i class="fas fa-info-circle me-2"></i>Access Information</h6>
+                <p><strong>URL:</strong> <code>/dashboard/login</code></p>
+                <p><strong>Default Credentials:</strong> admin / admin123</p>
+                <p class="mb-0"><strong>Recommendation:</strong> Change the default password immediately after first login!</p>
+            </div>
+
+            <h4>Dashboard Features</h4>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card">
+                        <h6><i class="fas fa-chart-pie me-2 text-primary"></i>Statistics Overview</h6>
+                        <ul class="mb-0">
+                            <li>Total projects count</li>
+                            <li>Skills count</li>
+                            <li>Visitor tracking</li>
+                            <li>Message notifications</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card">
+                        <h6><i class="fas fa-tools me-2 text-success"></i>Content Management</h6>
+                        <ul class="mb-0">
+                            <li>General information editing</li>
+                            <li>About section management</li>
+                            <li>Skills management</li>
+                            <li>Project portfolio management</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card">
+                        <h6><i class="fas fa-envelope me-2 text-info"></i>Communication</h6>
+                        <ul class="mb-0">
+                            <li>Contact form messages</li>
+                            <li>Message read status</li>
+                            <li>Contact information management</li>
+                            <li>Social media links</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="feature-card">
+                        <h6><i class="fas fa-shield-alt me-2 text-warning"></i>Security</h6>
+                        <ul class="mb-0">
+                            <li>Password change functionality</li>
+                            <li>Secure file uploads</li>
+                            <li>Session management</li>
+                            <li>Access control</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Dashboard Navigation</h4>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Section</th>
+                            <th>Purpose</th>
+                            <th>Key Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Home</strong></td>
+                            <td>Dashboard overview</td>
+                            <td>Statistics, quick actions, recent activity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>General</strong></td>
+                            <td>Basic profile info</td>
+                            <td>Name, title, description, profile photo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>About</strong></td>
+                            <td>Detailed about section</td>
+                            <td>Rich text editor, HTML support</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Skills</strong></td>
+                            <td>Technical skills</td>
+                            <td>Add/remove skills, set proficiency levels</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Projects</strong></td>
+                            <td>Portfolio management</td>
+                            <td>CRUD operations, image uploads, technology tags</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Contact</strong></td>
+                            <td>Contact information</td>
+                            <td>Email, phone, location management</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Social</strong></td>
+                            <td>Social media links</td>
+                            <td>LinkedIn, GitHub, Twitter, Instagram, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Messages</strong></td>
+                            <td>Contact form messages</td>
+                            <td>View, mark as read, delete messages</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CV Preview</strong></td>
+                            <td>CV generation and download</td>
+                            <td>Preview formatted CV, download as PDF</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Customization -->
+        <section id="customization" class="section">
+            <h2><i class="fas fa-palette me-2"></i>Customization</h2>
+            
+            <h4>Colors & Themes</h4>
+            <p>The portfolio uses CSS custom properties (variables) for easy theme customization. Edit <code>static/css/style.css</code>:</p>
+            
+            <div class="code-block">
+                <pre><code class="language-css">:root {
+    --primary-color: #6c63ff;     /* Main brand color */
+    --secondary-color: #4834d4;   /* Secondary brand color */
+    --accent-color: #ff6b6b;      /* Accent color */
+    --text-primary: #2c2c54;      /* Main text color */
+    --text-secondary: #6c757d;    /* Secondary text color */
+    --bg-primary: #ffffff;        /* Background color */
+    --bg-secondary: #f8f9fa;      /* Secondary background */
+}</code></pre>
+            </div>
+
+            <h4>Typography</h4>
+            <p>Change fonts by modifying the Google Fonts import in HTML files:</p>
+            
+            <div class="code-block">
+                <pre><code class="language-html">&lt;link href="https://fonts.googleapis.com/css2?family=YourFont:wght@300;400;500;600;700&display=swap" rel="stylesheet"&gt;</code></pre>
+            </div>
+
+            <h4>Layout Modifications</h4>
+            <p>Key files for layout customization:</p>
+            <ul>
+                <li><code>templates/index.html</code> - Main portfolio structure</li>
+                <li><code>static/css/style.css</code> - Styling and themes</li>
+                <li><code>static/js/script.js</code> - Interactive features</li>
+            </ul>
+
+            <h4>Adding New Sections</h4>
+            <p>To add a new section to your portfolio:</p>
+            
+            <div class="installation-step">
+                <h6>1. Add HTML Structure</h6>
+                <div class="code-block">
+                    <pre><code class="language-html">&lt;section id="new-section" class="section-padding"&gt;
+    &lt;div class="container"&gt;
+        &lt;h2 class="section-title"&gt;New Section&lt;/h2&gt;
+        &lt;!-- Your content here --&gt;
+    &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+                </div>
+            </div>
+
+            <div class="installation-step">
+                <h6>2. Add Navigation Link</h6>
+                <div class="code-block">
+                    <pre><code class="language-html">&lt;li class="nav-item"&gt;
+    &lt;a class="nav-link" href="#new-section"&gt;New Section&lt;/a&gt;
+&lt;/li&gt;</code></pre>
+                </div>
+            </div>
+
+            <div class="installation-step">
+                <h6>3. Add Dashboard Management (Optional)</h6>
+                <p>Create corresponding dashboard pages and routes in <code>app.py</code> for content management.</p>
+            </div>
+        </section>
+
+        <!-- Performance & SEO -->
+        <section id="performance" class="section">
+            <h2><i class="fas fa-rocket me-2"></i>Performance & SEO</h2>
+            
+            <h4>SEO Best Practices</h4>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h6><i class="fas fa-search me-2 text-primary"></i>Meta Tags</h6>
+                        <p>Update meta tags in <code>templates/index.html</code>:</p>
+                        <div class="code-block">
+                            <pre><code class="language-html">&lt;meta name="description" content="Your portfolio description"&gt;
+&lt;meta name="keywords" content="your, keywords, here"&gt;
+&lt;meta name="author" content="Your Name"&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h6><i class="fas fa-share-alt me-2 text-success"></i>Open Graph Tags</h6>
+                        <p>Social media sharing optimization:</p>
+                        <div class="code-block">
+                            <pre><code class="language-html">&lt;meta property="og:title" content="Your Name - Portfolio"&gt;
+&lt;meta property="og:description" content="Portfolio description"&gt;
+&lt;meta property="og:image" content="link-to-your-image"&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Performance Optimization</h4>
+            
+            <div class="alert alert-success">
+                <h6><i class="fas fa-check-circle me-2"></i>Built-in Optimizations</h6>
+                <ul class="mb-0">
+                    <li>Lazy loading for images</li>
+                    <li>Minified CSS and JavaScript</li>
+                    <li>Optimized animations</li>
+                    <li>Efficient scroll event handling</li>
+                    <li>Compressed image formats support</li>
+                </ul>
+            </div>
+
+            <h4>Image Optimization</h4>
+            <ul>
+                <li><strong>Profile Images:</strong> Recommended size 400x400px, format: WebP or JPEG</li>
+                <li><strong>Project Images:</strong> Recommended size 600x400px, format: WebP or JPEG</li>
+                <li><strong>File Size:</strong> Keep images under 500KB for optimal loading</li>
+            </ul>
+
+            <h4>Google Lighthouse Tips</h4>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Metric</th>
+                            <th>Target</th>
+                            <th>How to Achieve</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Performance</td>
+                            <td>90+</td>
+                            <td>Optimize images, use CDN, minimize JavaScript</td>
+                        </tr>
+                        <tr>
+                            <td>Accessibility</td>
+                            <td>95+</td>
+                            <td>Alt tags, proper heading structure, color contrast</td>
+                        </tr>
+                        <tr>
+                            <td>Best Practices</td>
+                            <td>95+</td>
+                            <td>HTTPS, secure headers, no console errors</td>
+                        </tr>
+                        <tr>
+                            <td>SEO</td>
+                            <td>95+</td>
+                            <td>Meta tags, structured data, sitemap</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting" class="section">
+            <h2><i class="fas fa-tools me-2"></i>Troubleshooting</h2>
+            
+            <h4>Common Issues & Solutions</h4>
+            
+            <div class="accordion" id="troubleshootingAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#issue1">
+                            Images not displaying in dashboard
+                        </button>
+                    </h2>
+                    <div id="issue1" class="accordion-collapse collapse show" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Problem:</strong> Uploaded images don't show up in the admin dashboard or portfolio.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Check if the <code>static/assets/uploads</code> directory exists</li>
+                                <li>Verify file permissions for the uploads directory</li>
+                                <li>Ensure uploaded files have allowed extensions (png, jpg, jpeg, gif, webp)</li>
+                                <li>Check the browser console for 404 errors</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue2">
+                            Can't login to dashboard
+                        </button>
+                    </h2>
+                    <div id="issue2" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Problem:</strong> Unable to access the admin dashboard.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Use default credentials: admin / admin123</li>
+                                <li>Clear browser cookies and cache</li>
+                                <li>Check if session secret key is properly set</li>
+                                <li>Restart the Flask application</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue3">
+                            Contact form not working
+                        </button>
+                    </h2>
+                    <div id="issue3" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Problem:</strong> Contact form submissions are not being saved.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Check if <code>data.json</code> file has write permissions</li>
+                                <li>Verify the form action URL is correct</li>
+                                <li>Check browser console for JavaScript errors</li>
+                                <li>Ensure all required form fields are filled</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue4">
+                            Visitor tracking not working
+                        </button>
+                    </h2>
+                    <div id="issue4" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Problem:</strong> Visitor count not updating or showing zero.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Check if the visitor tracking function is called on page load</li>
+                                <li>Verify <code>data.json</code> file permissions</li>
+                                <li>Clear browser cache and visit the site again</li>
+                                <li>Check for any JavaScript errors in browser console</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue5">
+                            CV PDF generation not working
+                        </button>
+                    </h2>
+                    <div id="issue5" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Problem:</strong> CV preview shows but PDF download fails or produces errors.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Ensure WeasyPrint is properly installed: <code>pip install weasyprint</code></li>
+                                <li>Check for missing system dependencies (fontconfig, etc.)</li>
+                                <li>Verify all portfolio data is filled in (name, skills, projects)</li>
+                                <li>Check server logs for WeasyPrint-specific error messages</li>
+                                <li>Ensure the server has write permissions for temporary files</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue6">
+                            Button text not visible in themes
+                        </button>
+                    </h2>
+                    <div id="issue6" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                        <div class="accordion-body">
+                            <p><strong>Problem:</strong> Button text not visible in certain theme modes or project cards.</p>
+                            <p><strong>Solution:</strong></p>
+                            <ol>
+                                <li>Check CSS color contrast settings for buttons</li>
+                                <li>Verify theme-specific color variables are properly defined</li>
+                                <li>Inspect elements in browser developer tools</li>
+                                <li>Clear browser cache and reload the page</li>
+                                <li>Test in different browsers to isolate the issue</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4>Getting Help</h4>
+            <div class="alert alert-info">
+                <h6><i class="fas fa-question-circle me-2"></i>Need More Help?</h6>
+                <p>If you encounter issues not covered here:</p>
+                <ul class="mb-0">
+                    <li>Check the browser console for error messages</li>
+                    <li>Verify all file permissions are correctly set</li>
+                    <li>Ensure Python dependencies are properly installed</li>
+                    <li>Test in different browsers to isolate browser-specific issues</li>
+                </ul>
+            </div>
+
+            <h4>Debug Mode</h4>
+            <p>Debug mode is automatically controlled by environment variables for production safety:</p>
+            <div class="code-block">
+                <pre><code class="language-python">if __name__ == '__main__':
+    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)</code></pre>
+            </div>
+            <div class="alert alert-warning">
+                <strong>Production Ready:</strong> Debug mode is automatically disabled in production environments!
+            </div>
+
+            <h4>Commercial Use & Licensing</h4>
+            <div class="alert alert-success">
+                <h6><i class="fas fa-certificate me-2"></i>MIT License - Commercial Use Allowed</h6>
+                <p>This portfolio system is released under the MIT License, which allows:</p>
+                <ul class="mb-0">
+                    <li>Commercial use and redistribution</li>
+                    <li>Modification and customization</li>
+                    <li>Private and public use</li>
+                    <li>Selling as part of larger projects</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-5 py-4 border-top">
+            <div class="text-center">
+                <p class="text-muted mb-2">
+                    <i class="fas fa-heart text-danger me-1"></i>
+                    Built with Flask, Bootstrap 5, and modern web technologies
+                </p>
+                <p class="text-muted mb-2">
+                    © 2025 Portfolio Admin Dashboard. All rights reserved.
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="/" target="_blank" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-eye me-1"></i>View Portfolio
+                    </a>
+                    <a href="/dashboard/login" target="_blank" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-tachometer-alt me-1"></i>Admin Dashboard
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Prism.js for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme) {
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                updateThemeIcon(currentTheme);
+            }
+
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeIcon(newTheme);
+            });
+
+            function updateThemeIcon(theme) {
+                if (theme === 'dark') {
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    themeIcon.className = 'fas fa-moon';
+                }
+            }
+
+            // Sidebar Toggle (Mobile)
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+            });
+
+            // Smooth Scrolling
+            const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Update active nav link
+                        navLinks.forEach(navLink => navLink.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Hide mobile sidebar
+                        if (window.innerWidth < 768) {
+                            sidebar.classList.remove('show');
+                        }
+                    }
+                });
+            });
+
+            // Active section highlighting
+            const sections = document.querySelectorAll('section[id]');
+            
+            function highlightActiveNav() {
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+                    const navLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        if (navLink) {
+                            navLink.classList.add('active');
+                        }
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', highlightActiveNav);
+            
+            // Initialize active section
+            highlightActiveNav();
+        });
+    </script>
+</body>
+</html>
